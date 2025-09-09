@@ -454,12 +454,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#667eea',
+    backgroundColor: '#0a0a0a',
   },
   loadingText: {
     marginTop: 16,
     fontSize: 18,
-    color: '#fff',
+    color: '#00ffff',
     fontWeight: '600',
   },
   gradient: {
@@ -468,172 +468,345 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
+  
+  // Futuristic Header Styles
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
     paddingHorizontal: 24,
     paddingTop: 20,
     paddingBottom: 24,
   },
+  headerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  aiIndicator: {
+    position: 'relative',
+    width: 60,
+    height: 60,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  aiCore: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(0, 255, 255, 0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#00ffff',
+  },
+  aiCoreText: {
+    fontSize: 20,
+  },
+  aiRings: {
+    position: 'absolute',
+    width: 60,
+    height: 60,
+  },
+  aiRing: {
+    position: 'absolute',
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 1,
+    borderColor: '#00ffff',
+  },
+  aiRing2: {
+    position: 'absolute',
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    borderWidth: 1,
+    borderColor: '#ff006e',
+    top: 5,
+    left: 5,
+  },
+  userInfo: {
+    flex: 1,
+    marginLeft: 16,
+  },
   welcomeText: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '900',
-    color: '#fff',
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    color: '#00ffff',
+    textShadowColor: 'rgba(0, 255, 255, 0.5)',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 10,
   },
   subText: {
-    fontSize: 16,
-    color: '#fff',
-    opacity: 0.9,
+    fontSize: 14,
+    color: '#ffffff',
+    opacity: 0.8,
     marginTop: 4,
   },
   headerButtons: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-  profileButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+  neuralButton: {
+    position: 'relative',
+    backgroundColor: 'rgba(0, 255, 255, 0.1)',
+    width: 45,
+    height: 45,
+    borderRadius: 22.5,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,
+    borderWidth: 1,
+    borderColor: '#00ffff',
   },
-  profileButtonText: {
+  neuralGlow: {
+    position: 'absolute',
+    width: 45,
+    height: 45,
+    borderRadius: 22.5,
+    backgroundColor: '#00ffff',
+  },
+  neuralButtonText: {
     fontSize: 20,
+    zIndex: 1,
   },
-  logoutButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+  quantumButton: {
+    backgroundColor: 'rgba(255, 0, 110, 0.2)',
+    width: 45,
+    height: 45,
+    borderRadius: 22.5,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,
+    borderWidth: 1,
+    borderColor: '#ff006e',
   },
-  logoutButtonText: {
+  quantumButtonText: {
     fontSize: 18,
-    color: '#fff',
+    color: '#ff006e',
   },
-  statsContainer: {
+
+  // AI Status Panel
+  aiStatusPanel: {
+    marginHorizontal: 24,
+    marginBottom: 24,
+    borderRadius: 16,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 255, 255, 0.3)',
+  },
+  statusPanelGradient: {
+    padding: 20,
+  },
+  statusTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#00ffff',
+    marginBottom: 16,
+    textAlign: 'center',
+  },
+  statusGrid: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    marginHorizontal: 24,
-    borderRadius: 16,
-    paddingVertical: 16,
-    marginBottom: 24,
   },
-  statItem: {
+  statusItem: {
     alignItems: 'center',
+    flex: 1,
   },
-  statNumber: {
-    fontSize: 24,
+  statusValue: {
+    fontSize: 20,
     fontWeight: '900',
-    color: '#fff',
+    color: '#ffffff',
+    marginBottom: 4,
   },
-  statLabel: {
-    fontSize: 12,
-    color: '#fff',
-    opacity: 0.8,
-    marginTop: 4,
+  statusLabel: {
+    fontSize: 10,
+    color: '#ffffff',
+    opacity: 0.7,
+    marginBottom: 8,
   },
+  statusBar: {
+    width: 40,
+    height: 4,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    borderRadius: 2,
+    overflow: 'hidden',
+  },
+  statusFill: {
+    height: '100%',
+    backgroundColor: '#00ffff',
+    borderRadius: 2,
+  },
+
+  // Section Styles
   sectionContainer: {
     paddingHorizontal: 24,
     marginBottom: 32,
   },
   sectionTitle: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '800',
-    color: '#fff',
-    marginBottom: 16,
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    color: '#ffffff',
+    marginBottom: 20,
+    textAlign: 'center',
+    textShadowColor: 'rgba(0, 255, 255, 0.5)',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 10,
   },
+
+  // Futuristic Game Mode Cards
   gameModeContainer: {
     gap: 16,
   },
-  gameModeCard: {
-    padding: 20,
+  gameModeWrapper: {
     borderRadius: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
+    overflow: 'hidden',
+  },
+  futuristicGameCard: {
+    borderRadius: 16,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
+  },
+  cardGradient: {
+    padding: 20,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
   },
   gameModeEmoji: {
-    fontSize: 32,
+    fontSize: 28,
+  },
+  aiTag: {
+    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+  },
+  aiTagText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#ffffff',
+    letterSpacing: 1,
+  },
+  futuristicTitle: {
+    fontSize: 18,
+    fontWeight: '900',
+    color: '#ffffff',
     marginBottom: 8,
+    textShadowColor: 'rgba(0, 0, 0, 0.5)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 2,
   },
-  gameModeTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: '#fff',
-    marginBottom: 4,
-  },
-  gameModeDescription: {
-    fontSize: 14,
-    color: '#fff',
+  futuristicDescription: {
+    fontSize: 13,
+    color: '#ffffff',
     opacity: 0.9,
-    lineHeight: 20,
+    lineHeight: 18,
+    marginBottom: 12,
   },
-  quickActionContainer: {
+  cardFooter: {
+    alignItems: 'flex-start',
+  },
+  techIndicator: {
+    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+  },
+  techText: {
+    fontSize: 10,
+    color: '#ffffff',
+    fontWeight: '600',
+  },
+
+  // Neural Command Center
+  commandGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
   },
-  quickActionButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+  commandButton: {
     width: (width - 64) / 2,
-    padding: 16,
+    marginBottom: 16,
     borderRadius: 12,
-    alignItems: 'center',
-    marginBottom: 12,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
   },
-  quickActionEmoji: {
+  commandGradient: {
+    padding: 16,
+    alignItems: 'center',
+    minHeight: 100,
+    justifyContent: 'center',
+  },
+  commandEmoji: {
     fontSize: 24,
     marginBottom: 8,
   },
-  quickActionText: {
+  commandText: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#fff',
+    fontWeight: '700',
+    color: '#ffffff',
+    textAlign: 'center',
+    marginBottom: 4,
   },
-  tipContainer: {
-    backgroundColor: 'rgba(255, 230, 102, 0.9)',
+  commandSubtext: {
+    fontSize: 10,
+    color: '#ffffff',
+    opacity: 0.7,
+    textAlign: 'center',
+  },
+
+  // AI Tips Container
+  aiTipContainer: {
     marginHorizontal: 24,
-    padding: 16,
-    borderRadius: 12,
     marginBottom: 24,
+    borderRadius: 16,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 255, 255, 0.3)',
+  },
+  tipGradient: {
+    padding: 20,
+  },
+  tipHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  tipIcon: {
+    fontSize: 20,
+    marginRight: 8,
   },
   tipTitle: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#333',
-    marginBottom: 8,
+    fontWeight: '800',
+    color: '#ffffff',
   },
   tipText: {
     fontSize: 14,
-    color: '#333',
+    color: '#ffffff',
+    opacity: 0.9,
     lineHeight: 20,
-    marginBottom: 12,
+    marginBottom: 16,
   },
-  tipButton: {
-    backgroundColor: '#FF6B6B',
-    paddingVertical: 8,
-    paddingHorizontal: 16,
+  neuralSignupButton: {
     borderRadius: 8,
-    alignSelf: 'flex-start',
+    overflow: 'hidden',
   },
-  tipButtonText: {
-    color: '#fff',
+  signupGradient: {
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+  },
+  signupButtonText: {
+    color: '#ffffff',
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '700',
+    letterSpacing: 0.5,
   },
 });
