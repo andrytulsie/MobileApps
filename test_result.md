@@ -210,9 +210,8 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Authentication system with user registration and login"
-    - "AI Integration with Emergent LLM key for story generation and building suggestions" 
     - "Welcome screen with hero banner and feature highlights"
+    - "Authentication screen with registration and login forms"
     - "Home screen with game mode selection and user dashboard"
   stuck_tasks: []
   test_all: false
