@@ -175,150 +175,270 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" />
       <LinearGradient
-        colors={['#667eea', '#764ba2']}
+        colors={['#0a0a0a', '#1a1a2e', '#16213e', '#0f3460']}
         style={styles.gradient}
       >
         <ScrollView style={styles.scrollView}>
-          {/* Header */}
-          <View style={styles.header}>
-            <View>
-              <Text style={styles.welcomeText}>
-                {isGuest ? 'Welcome, Explorer!' : `Hey, ${user?.username}!`}
-              </Text>
-              <Text style={styles.subText}>
-                {isGuest 
-                  ? 'Ready to start building?' 
-                  : `Level ${user?.level || 1} • ${user?.experience_points || 0} XP`
-                }
-              </Text>
-            </View>
-            
-            <View style={styles.headerButtons}>
-              <TouchableOpacity style={styles.profileButton} onPress={handleProfile}>
-                <Text style={styles.profileButtonText}>
-                  {isGuest ? '👤' : '🏆'}
-                </Text>
-              </TouchableOpacity>
+          
+          {/* Futuristic Header */}
+          <Animated.View style={[styles.header, { transform: [{ translateY: slideAnim }] }]}>
+            <View style={styles.headerContent}>
+              <View style={styles.aiIndicator}>
+                <Animated.View style={[styles.aiCore, { transform: [{ scale: pulseAnim }] }]}>
+                  <Text style={styles.aiCoreText}>🤖</Text>
+                </Animated.View>
+                <View style={styles.aiRings}>
+                  <Animated.View style={[styles.aiRing, { opacity: glowAnim }]} />
+                  <Animated.View style={[styles.aiRing2, { opacity: glowAnim }]} />
+                </View>
+              </View>
               
-              {!isGuest && (
-                <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-                  <Text style={styles.logoutButtonText}>↪</Text>
+              <View style={styles.userInfo}>
+                <Text style={styles.welcomeText}>
+                  {isGuest ? 'AI Assistant Ready' : `Welcome, ${user?.username}!`}
+                </Text>
+                <Text style={styles.subText}>
+                  {isGuest 
+                    ? 'Neural Networks Initialized' 
+                    : `Neural Level ${user?.level || 1} • ${user?.experience_points || 0} XP`
+                  }
+                </Text>
+              </View>
+              
+              <View style={styles.headerButtons}>
+                <TouchableOpacity style={styles.neuralButton} onPress={handleProfile}>
+                  <Animated.View style={[styles.neuralGlow, { opacity: glowAnim }]} />
+                  <Text style={styles.neuralButtonText}>
+                    {isGuest ? '👤' : '🧠'}
+                  </Text>
                 </TouchableOpacity>
-              )}
+                
+                {!isGuest && (
+                  <TouchableOpacity style={styles.quantumButton} onPress={handleLogout}>
+                    <Text style={styles.quantumButtonText}>⚡</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
             </View>
-          </View>
+          </Animated.View>
 
-          {/* Quick Stats (for logged in users) */}
+          {/* AI Status Panel */}
           {!isGuest && user && (
-            <View style={styles.statsContainer}>
-              <View style={styles.statItem}>
-                <Text style={styles.statNumber}>{user.achievements?.length || 0}</Text>
-                <Text style={styles.statLabel}>Achievements</Text>
-              </View>
-              <View style={styles.statItem}>
-                <Text style={styles.statNumber}>{user.level || 1}</Text>
-                <Text style={styles.statLabel}>Level</Text>
-              </View>
-              <View style={styles.statItem}>
-                <Text style={styles.statNumber}>{user.experience_points || 0}</Text>
-                <Text style={styles.statLabel}>XP</Text>
-              </View>
-            </View>
+            <Animated.View style={[styles.aiStatusPanel, { transform: [{ translateY: slideAnim }] }]}>
+              <LinearGradient
+                colors={['rgba(0, 255, 255, 0.1)', 'rgba(0, 100, 255, 0.1)']}
+                style={styles.statusPanelGradient}
+              >
+                <Text style={styles.statusTitle}>🧠 Neural Analytics</Text>
+                <View style={styles.statusGrid}>
+                  <View style={styles.statusItem}>
+                    <Text style={styles.statusValue}>{user.achievements?.length || 0}</Text>
+                    <Text style={styles.statusLabel}>Achievements</Text>
+                    <View style={styles.statusBar}>
+                      <View style={[styles.statusFill, { width: `${Math.min((user.achievements?.length || 0) * 20, 100)}%` }]} />
+                    </View>
+                  </View>
+                  <View style={styles.statusItem}>
+                    <Text style={styles.statusValue}>{user.level || 1}</Text>
+                    <Text style={styles.statusLabel}>Neural Level</Text>
+                    <View style={styles.statusBar}>
+                      <View style={[styles.statusFill, { width: `${Math.min((user.level || 1) * 10, 100)}%` }]} />
+                    </View>
+                  </View>
+                  <View style={styles.statusItem}>
+                    <Text style={styles.statusValue}>{user.experience_points || 0}</Text>
+                    <Text style={styles.statusLabel}>Experience</Text>
+                    <View style={styles.statusBar}>
+                      <View style={[styles.statusFill, { width: `${Math.min((user.experience_points || 0) / 50, 100)}%` }]} />
+                    </View>
+                  </View>
+                </View>
+              </LinearGradient>
+            </Animated.View>
           )}
 
-          {/* Game Mode Selection */}
+          {/* AI-Powered Game Modes */}
           <View style={styles.sectionContainer}>
-            <Text style={styles.sectionTitle}>Choose Your Adventure</Text>
+            <Text style={styles.sectionTitle}>🚀 AI-Powered Adventures</Text>
             
             <View style={styles.gameModeContainer}>
-              <TouchableOpacity 
-                style={[styles.gameModeCard, { backgroundColor: '#FF6B6B' }]}
-                onPress={() => handleGameMode('racing')}
-              >
-                <Text style={styles.gameModeEmoji}>🏁</Text>
-                <Text style={styles.gameModeTitle}>Racing</Text>
-                <Text style={styles.gameModeDescription}>
-                  Build fast vehicles and race against friends or AI opponents!
-                </Text>
-              </TouchableOpacity>
+              <Animated.View style={[styles.gameModeWrapper, { transform: [{ translateY: slideAnim }] }]}>
+                <TouchableOpacity 
+                  style={styles.futuristicGameCard}
+                  onPress={() => handleGameMode('racing')}
+                >
+                  <LinearGradient
+                    colors={['#ff006e', '#8338ec', '#3a86ff']}
+                    style={styles.cardGradient}
+                  >
+                    <View style={styles.cardHeader}>
+                      <Text style={styles.gameModeEmoji}>🏁</Text>
+                      <View style={styles.aiTag}>
+                        <Text style={styles.aiTagText}>AI RACING</Text>
+                      </View>
+                    </View>
+                    <Text style={styles.futuristicTitle}>Quantum Racing</Text>
+                    <Text style={styles.futuristicDescription}>
+                      Neural-enhanced vehicles with AI opponents!
+                    </Text>
+                    <View style={styles.cardFooter}>
+                      <View style={styles.techIndicator}>
+                        <Text style={styles.techText}>⚡ Real-time AI</Text>
+                      </View>
+                    </View>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </Animated.View>
 
-              <TouchableOpacity 
-                style={[styles.gameModeCard, { backgroundColor: '#4ECDC4' }]}
-                onPress={() => handleGameMode('battlefield')}
-              >
-                <Text style={styles.gameModeEmoji}>⚔️</Text>
-                <Text style={styles.gameModeTitle}>Battlefield</Text>
-                <Text style={styles.gameModeDescription}>
-                  Create strategic structures and engage in friendly battles!
-                </Text>
-              </TouchableOpacity>
+              <Animated.View style={[styles.gameModeWrapper, { transform: [{ translateY: slideAnim }] }]}>
+                <TouchableOpacity 
+                  style={styles.futuristicGameCard}
+                  onPress={() => handleGameMode('battlefield')}
+                >
+                  <LinearGradient
+                    colors={['#06ffa5', '#00d4aa', '#4cc9f0']}
+                    style={styles.cardGradient}
+                  >
+                    <View style={styles.cardHeader}>
+                      <Text style={styles.gameModeEmoji}>⚔️</Text>
+                      <View style={styles.aiTag}>
+                        <Text style={styles.aiTagText}>TACTICAL AI</Text>
+                      </View>
+                    </View>
+                    <Text style={styles.futuristicTitle}>Neural Warfare</Text>
+                    <Text style={styles.futuristicDescription}>
+                      Strategic AI battlefields with adaptive enemies!
+                    </Text>
+                    <View style={styles.cardFooter}>
+                      <View style={styles.techIndicator}>
+                        <Text style={styles.techText}>🧠 Strategic AI</Text>
+                      </View>
+                    </View>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </Animated.View>
 
-              <TouchableOpacity 
-                style={[styles.gameModeCard, { backgroundColor: '#45B7D1' }]}
-                onPress={() => handleGameMode('adventure')}
-              >
-                <Text style={styles.gameModeEmoji}>🗺️</Text>
-                <Text style={styles.gameModeTitle}>Adventure</Text>
-                <Text style={styles.gameModeDescription}>
-                  Explore magical worlds with AI-generated stories and quests!
-                </Text>
-              </TouchableOpacity>
+              <Animated.View style={[styles.gameModeWrapper, { transform: [{ translateY: slideAnim }] }]}>
+                <TouchableOpacity 
+                  style={styles.futuristicGameCard}
+                  onPress={() => handleGameMode('adventure')}
+                >
+                  <LinearGradient
+                    colors={['#ffd60a', '#ffbe0b', '#fb8500']}
+                    style={styles.cardGradient}
+                  >
+                    <View style={styles.cardHeader}>
+                      <Text style={styles.gameModeEmoji}>🗺️</Text>
+                      <View style={styles.aiTag}>
+                        <Text style={styles.aiTagText}>STORY AI</Text>
+                      </View>
+                    </View>
+                    <Text style={styles.futuristicTitle}>AI Storyteller</Text>
+                    <Text style={styles.futuristicDescription}>
+                      Infinite adventures with AI-generated stories!
+                    </Text>
+                    <View style={styles.cardFooter}>
+                      <View style={styles.techIndicator}>
+                        <Text style={styles.techText}>✨ Creative AI</Text>
+                      </View>
+                    </View>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </Animated.View>
             </View>
           </View>
 
-          {/* Quick Actions */}
+          {/* Neural Command Center */}
           <View style={styles.sectionContainer}>
-            <Text style={styles.sectionTitle}>Quick Actions</Text>
+            <Text style={styles.sectionTitle}>🛸 Neural Command Center</Text>
             
-            <View style={styles.quickActionContainer}>
+            <View style={styles.commandGrid}>
               <TouchableOpacity 
-                style={styles.quickActionButton}
+                style={styles.commandButton}
                 onPress={() => router.push('/builder')}
               >
-                <Text style={styles.quickActionEmoji}>🏗️</Text>
-                <Text style={styles.quickActionText}>Free Build</Text>
+                <LinearGradient
+                  colors={['rgba(255, 0, 110, 0.2)', 'rgba(0, 255, 255, 0.2)']}
+                  style={styles.commandGradient}
+                >
+                  <Text style={styles.commandEmoji}>🏗️</Text>
+                  <Text style={styles.commandText}>Neural Builder</Text>
+                  <Text style={styles.commandSubtext}>AI-Assisted Creation</Text>
+                </LinearGradient>
               </TouchableOpacity>
 
               <TouchableOpacity 
-                style={styles.quickActionButton}
+                style={styles.commandButton}
                 onPress={() => router.push('/templates')}
               >
-                <Text style={styles.quickActionEmoji}>📋</Text>
-                <Text style={styles.quickActionText}>Templates</Text>
+                <LinearGradient
+                  colors={['rgba(6, 255, 165, 0.2)', 'rgba(76, 201, 240, 0.2)']}
+                  style={styles.commandGradient}
+                >
+                  <Text style={styles.commandEmoji}>📋</Text>
+                  <Text style={styles.commandText}>AI Templates</Text>
+                  <Text style={styles.commandSubtext}>Smart Blueprints</Text>
+                </LinearGradient>
               </TouchableOpacity>
 
               <TouchableOpacity 
-                style={styles.quickActionButton}
+                style={styles.commandButton}
                 onPress={() => router.push('/character')}
               >
-                <Text style={styles.quickActionEmoji}>👤</Text>
-                <Text style={styles.quickActionText}>Character</Text>
+                <LinearGradient
+                  colors={['rgba(255, 214, 10, 0.2)', 'rgba(251, 133, 0, 0.2)']}
+                  style={styles.commandGradient}
+                >
+                  <Text style={styles.commandEmoji}>👤</Text>
+                  <Text style={styles.commandText}>Avatar Lab</Text>
+                  <Text style={styles.commandSubtext}>Neural Customization</Text>
+                </LinearGradient>
               </TouchableOpacity>
 
               <TouchableOpacity 
-                style={styles.quickActionButton}
+                style={styles.commandButton}
                 onPress={() => router.push('/gallery')}
               >
-                <Text style={styles.quickActionEmoji}>🎨</Text>
-                <Text style={styles.quickActionText}>Gallery</Text>
+                <LinearGradient
+                  colors={['rgba(131, 56, 236, 0.2)', 'rgba(58, 134, 255, 0.2)']}
+                  style={styles.commandGradient}
+                >
+                  <Text style={styles.commandEmoji}>🎨</Text>
+                  <Text style={styles.commandText}>Quantum Gallery</Text>
+                  <Text style={styles.commandSubtext}>Your Creations</Text>
+                </LinearGradient>
               </TouchableOpacity>
             </View>
           </View>
 
-          {/* Tips for New Users */}
+          {/* AI Tips for New Users */}
           {isGuest && (
-            <View style={styles.tipContainer}>
-              <Text style={styles.tipTitle}>💡 Pro Tip</Text>
-              <Text style={styles.tipText}>
-                Create an account to save your awesome creations and track your progress!
-              </Text>
-              <TouchableOpacity 
-                style={styles.tipButton}
-                onPress={() => router.push('/auth')}
+            <Animated.View style={[styles.aiTipContainer, { opacity: glowAnim }]}>
+              <LinearGradient
+                colors={['rgba(0, 255, 255, 0.15)', 'rgba(255, 0, 110, 0.15)']}
+                style={styles.tipGradient}
               >
-                <Text style={styles.tipButtonText}>Create Account</Text>
-              </TouchableOpacity>
-            </View>
+                <View style={styles.tipHeader}>
+                  <Text style={styles.tipIcon}>🤖</Text>
+                  <Text style={styles.tipTitle}>AI Assistant</Text>
+                </View>
+                <Text style={styles.tipText}>
+                  Create an account to unlock full AI capabilities, save your neural creations, 
+                  and access advanced learning algorithms!
+                </Text>
+                <TouchableOpacity 
+                  style={styles.neuralSignupButton}
+                  onPress={() => router.push('/auth')}
+                >
+                  <LinearGradient
+                    colors={['#ff006e', '#8338ec']}
+                    style={styles.signupGradient}
+                  >
+                    <Text style={styles.signupButtonText}>🚀 Initialize Neural Account</Text>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </LinearGradient>
+            </Animated.View>
           )}
         </ScrollView>
       </LinearGradient>
